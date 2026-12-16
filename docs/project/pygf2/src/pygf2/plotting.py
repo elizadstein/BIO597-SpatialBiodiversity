@@ -219,7 +219,7 @@ def plot_biplot(forest, X, points=None, *, environment=None, response=None,
                 raise ValueError("The environmental raster must have a CRS")
             raster = forest.transform_raster(region, response=response).compute()
         map_crs = raster.rio.crs
-        raster = raster[names].to_array("predictor").transpose("y", "x", "predictor")
+        raster = raster[names].to_dataarray("predictor").transpose("y", "x", "predictor")
         valid = np.isfinite(raster.values).all(axis=-1)
         basis = raster.values[valid]
     else:

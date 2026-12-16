@@ -373,7 +373,7 @@ class GradientForest(TransformerMixin, BaseEstimator):
         if missing:
             raise ValueError(f"Missing raster predictors: {sorted(missing)}")
         required = environment[list(self.feature_names_in_)]
-        valid = np.isfinite(required.to_array("predictor")).all("predictor")
+        valid = np.isfinite(required.to_dataarray("predictor")).all("predictor")
         result = xr.Dataset(attrs=environment.attrs)
         for name in self.feature_names_in_:
             curve = curves[name]
